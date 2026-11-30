@@ -1,0 +1,825 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1.0">
+  <zoom_level>1</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>460</x>
+      <y>262</y>
+      <w>63</w>
+      <h>63</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.modelo::Tablero
+--
+_-serialVersionUID = 1L: long_
+_+FILAS_POR_DEFECTO = 10: int_
+_+COLUMNAS_POR_DEFECTO = 10: int_
+_+MINAS_POR_DEFECTO = 10: int_
+_+MAX_FILAS = 26: int_
+_+MAX_COLUMNAS = 99: int_
+-filas: int
+-columnas: int
+-totalMinas: int
+-casillas: Casilla[][]
+--
++Tablero(): ctor
++Tablero(int filas, int columnas, int cantidadMinas): ctor
++Tablero(int filas, int columnas, int cantidadMinas, Random random): ctor
+-Tablero(int filas, int columnas, List&lt;Coordenada&gt; minas): ctor
+_+conMinasEn(int filas, int columnas, Coordenada... minas): Tablero_
+_-validarDimensiones(int filas, int columnas, int minas): void_
+_-elegirPosicionesDeMinas(int filas, int columnas, int cantidad, Random random): List&lt;Coordenada&gt;_
+-construirCasillas(List&lt;Coordenada&gt; minas): Casilla[][]
+-contarMinasVecinas(boolean[][] hayMina, int fila, int columna): int
+-vecinos(int fila, int columna): List&lt;Coordenada&gt;
++descubrir(Coordenada coordenada): boolean
+-expandir(Coordenada origen): void
++marcar(Coordenada coordenada): boolean
++revelarTodo(): void
++getCasilla(Coordenada coordenada): Casilla
++getSimbolo(int fila, int columna): char
++getSimbolos(): char[][]
++contarDescubiertasSeguras(): int
++contarMarcadas(): int
++todasLasSegurasDescubiertas(): boolean
++getFilas(): int
++getColumnas(): int
++getTotalMinas(): int
++getTotalSeguras(): int
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>458</x>
+      <y>334</y>
+      <w>24</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>/poo.examenpractico.modelo::Casilla/
+--
+_-serialVersionUID = 1L: long_
+_+SIMBOLO_CUBIERTA = '#': char_
+_+SIMBOLO_MARCADA = 'M': char_
+_+SIMBOLO_MINA = 'X': char_
+_+SIMBOLO_VACIA = 'V': char_
+-descubierta: boolean
+-marcada: boolean
+--
++descubrir(): void
++revelar(): void
++alternarMarca(): boolean
++isDescubierta(): boolean
++isMarcada(): boolean
++getSimbolo(): char
+/#getSimboloDescubierta(): char/
+/+esMina(): boolean/
+/+getMinasAdyacentes(): int/
+/+seExpande(): boolean/
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>411</x>
+      <y>256</y>
+      <w>31</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.modelo::Juego
+--
+-serialVersionUID = 1L: long
+-jugador: Jugador
+-tablero: Tablero
+-estado: EstadoJuego
+-jugadas: int
+--
++Juego(Jugador jugador): ctor
++Juego(Jugador jugador, Tablero tablero): ctor
++descubrir(Coordenada coordenada): void
++marcar(Coordenada coordenada): boolean
+-verificarEnCurso(): void
+-terminar(EstadoJuego resultado): void
++isTerminado(): boolean
++getMinasRestantes(): int
++getEstado(): EstadoJuego
++getTablero(): Tablero
++getJugador(): Jugador
++getJugadas(): int
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>363</x>
+      <y>155</y>
+      <w>48</w>
+      <h>26</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.controlador::BuscaminasControlador
+--
+-vista: VistaConsola
+-servicio: ServicioJuego
+--
++BuscaminasControlador(VistaConsola vista, ServicioJuego servicio): ctor
++iniciar(): void
+-nuevaPartida(): void
+-cargarPartida(): void
+-jugar(Juego juego): void
+-descubrirCasilla(Juego juego): void
+-marcarCasilla(Juego juego): void
+-guardarPartida(Juego juego): void
+-mostrarTablero(Juego juego): void
+-mostrarResultado(Juego juego): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>294</x>
+      <y>156</y>
+      <w>32</w>
+      <h>26</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.vista::VistaConsola
+--
+-entrada: Scanner
+--
++VistaConsola(): ctor
++mostrarMenuPrincipal(): void
++mostrarTablero(char[][] celdas): void
++mostrarMenuJuego(): void
++pedirCoordenada(): String
++pedirEntrada(String mensaje): String
++mostrarMensaje(String mensaje): void
++mostrarError(String mensaje): void
++mostrarMinaEnCasilla(String coordenada): void
++mostrarCasillaVacia(String coordenada): void
++mostrarResultadoPartida(boolean gano): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>338</x>
+      <y>251</y>
+      <w>25</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.modelo::Jugador
+--
+-serialVersionUID = 1L: long
+-nombre: String
+-partidasGanadas: int
+-partidasPerdidas: int
+--
++Jugador(String nombre): ctor
++getNombre(): String
++getPartidasGanadas(): int
++getPartidasPerdidas(): int
+~registrarVictoria(): void
+~registrarDerrota(): void
++toString(): String
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>366</x>
+      <y>311</y>
+      <w>28</w>
+      <h>23</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.modelo::Coordenada
+--
+_-serialVersionUID = 1L: long_
+-fila: int
+-columna: int
+--
++Coordenada(int fila, int columna): ctor
+_+desdeTexto(String texto): Coordenada_
++getFila(): int
++getColumna(): int
++toString(): String
++equals(Object otro): boolean
++hashCode(): int
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>382</x>
+      <y>391</y>
+      <w>30</w>
+      <h>18</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.modelo::CasillaNumerica
+--
+-serialVersionUID = 1L: long
+-minasAdyacentes: int
+--
++CasillaNumerica(int minasAdyacentes): ctor
++esMina(): boolean
++getMinasAdyacentes(): int
++seExpande(): boolean
+#getSimboloDescubierta(): char
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>409</x>
+      <y>213</y>
+      <w>40</w>
+      <h>16</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.controlador::ServicioJuegoReal
+--
+-gestor: GestorPartida
+-archivo: Path
+--
++ServicioJuegoReal(GestorPartida gestor, Path archivo): ctor
++nuevaPartida(Jugador jugador): Juego
++cargarPartida(): Juego
++guardarPartida(Juego juego): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>469</x>
+      <y>396</y>
+      <w>27</w>
+      <h>14</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.modelo::CasillaMina
+--
+-serialVersionUID = 1L: long
+--
++esMina(): boolean
++getMinasAdyacentes(): int
++seExpande(): boolean
+#getSimboloDescubierta(): char
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>424</x>
+      <y>394</y>
+      <w>28</w>
+      <h>14</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.modelo::CasillaVacia
+--
+-serialVersionUID = 1L: long
+--
++esMina(): boolean
++getMinasAdyacentes(): int
++seExpande(): boolean
+#getSimboloDescubierta(): char
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>384</x>
+      <y>339</y>
+      <w>28</w>
+      <h>14</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+/poo.examenpractico.modelo::Descubrible/
+--
+--
+/+descubrir(): void/
+/+alternarMarca(): boolean/
+/+isDescubierta(): boolean/
+/+isMarcada(): boolean/
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>473</x>
+      <y>156</y>
+      <w>31</w>
+      <h>12</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+/poo.examenpractico.controlador::ServicioJuego/
+--
+--
+/+nuevaPartida(Jugador jugador): Juego/
+/+cargarPartida(): Juego/
+/+guardarPartida(Juego juego): void/
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>282</x>
+      <y>339</y>
+      <w>41</w>
+      <h>11</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.excepciones::BuscaminasException
+--
+_-serialVersionUID = 1L: long_
+--
++BuscaminasException(String mensaje): ctor
++BuscaminasException(String mensaje, Throwable causa): ctor
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>217</x>
+      <y>445</y>
+      <w>43</w>
+      <h>11</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.excepciones::CasillaYaDescubiertaException
+--
+_-serialVersionUID = 1L: long_
+--
++CasillaYaDescubiertaException(): ctor
++CasillaYaDescubiertaException(String mensaje): ctor
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>266</x>
+      <y>445</y>
+      <w>46</w>
+      <h>11</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.excepciones::CoordenadaInvalidaException
+--
+_-serialVersionUID = 1L: long_
+--
++CoordenadaInvalidaException(String mensaje): ctor
++CoordenadaInvalidaException(String mensaje, Throwable causa): ctor
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>369</x>
+      <y>445</y>
+      <w>41</w>
+      <h>11</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.excepciones::PersistenciaException
+--
+_-serialVersionUID = 1L: long_
+--
++PersistenciaException(String mensaje): ctor
++PersistenciaException(String mensaje, Throwable causa): ctor
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>212</x>
+      <y>382</y>
+      <w>39</w>
+      <h>11</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.excepciones::CasillaMarcadaException
+--
+_-serialVersionUID = 1L: long_
+--
++CasillaMarcadaException(): ctor
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>317</x>
+      <y>446</y>
+      <w>40</w>
+      <h>10</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.excepciones::JuegoTerminadoException
+--
+_-serialVersionUID = 1L: long_
+--
++JuegoTerminadoException(): ctor
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>334</x>
+      <y>213</y>
+      <w>32</w>
+      <h>9</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico.persistencia::GestorPartida
+--
+--
++guardar(Juego juego, Path archivo): void
++cargar(Path archivo): Juego
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>375</x>
+      <y>101</y>
+      <w>18</w>
+      <h>7</h>
+    </coordinates>
+    <panel_attributes>poo.examenpractico::Main
+--
+--
+_+main(String[] args): void_
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>296</x>
+      <y>280</y>
+      <w>30</w>
+      <h>13</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enumeration&gt;&gt;
+poo.examenpractico.modelo::EstadoJuego
+--
+EN_CURSO
+GANADO
+PERDIDO
+--</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>792</x>
+      <y>124</y>
+      <w>19</w>
+      <h>3</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;170.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>469</x>
+      <y>369</y>
+      <w>9</w>
+      <h>29</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;70.0;270.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>411</x>
+      <y>369</y>
+      <w>55</w>
+      <h>24</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>530.0;10.0;10.0;220.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>451</x>
+      <y>369</y>
+      <w>19</w>
+      <h>27</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>170.0;10.0;10.0;250.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>250</x>
+      <y>350</y>
+      <w>35</w>
+      <h>34</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>330.0;10.0;10.0;320.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>238</x>
+      <y>350</y>
+      <w>58</w>
+      <h>97</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>560.0;10.0;10.0;950.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>286</x>
+      <y>350</y>
+      <w>17</w>
+      <h>97</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>150.0;10.0;10.0;950.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>307</x>
+      <y>350</y>
+      <w>34</w>
+      <h>98</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;320.0;960.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>315</x>
+      <y>350</y>
+      <w>56</w>
+      <h>97</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;540.0;950.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>412</x>
+      <y>334</y>
+      <w>48</w>
+      <h>8</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;60.0;460.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>448</x>
+      <y>168</y>
+      <w>27</w>
+      <h>47</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>250.0;10.0;10.0;450.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>467</x>
+      <y>325</y>
+      <w>17</w>
+      <h>11</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>150.0;10.0;10.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>441</x>
+      <y>272</y>
+      <w>19</w>
+      <h>3</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>170.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>362</x>
+      <y>254</y>
+      <w>49</w>
+      <h>5</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m1=1
+m2=1
+</panel_attributes>
+    <additional_attributes>470.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>326</x>
+      <y>285</y>
+      <w>87</w>
+      <h>3</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;850.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>326</x>
+      <y>156</y>
+      <w>39</w>
+      <h>3</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;370.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>410</x>
+      <y>156</y>
+      <w>64</w>
+      <h>3</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>620.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>366</x>
+      <y>215</y>
+      <w>45</w>
+      <h>3</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;430.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>382</x>
+      <y>107</y>
+      <w>4</w>
+      <h>48</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;460.0;20.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>326</x>
+      <y>107</y>
+      <w>51</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;480.0;490.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>362</x>
+      <y>180</y>
+      <w>18</w>
+      <h>72</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;700.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>392</x>
+      <y>107</y>
+      <w>51</w>
+      <h>107</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>490.0;1050.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>350</x>
+      <y>157</y>
+      <w>125</w>
+      <h>95</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;930.0;1230.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>437</x>
+      <y>167</y>
+      <w>54</w>
+      <h>89</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;870.0;520.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>382</x>
+      <y>180</y>
+      <w>4</w>
+      <h>132</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;1300.0;20.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>387</x>
+      <y>180</y>
+      <w>26</w>
+      <h>77</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>240.0;750.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>364</x>
+      <y>220</y>
+      <w>56</w>
+      <h>37</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>540.0;350.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>386</x>
+      <y>290</y>
+      <w>27</w>
+      <h>22</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;200.0;250.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>394</x>
+      <y>313</y>
+      <w>68</w>
+      <h>3</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;10.0;660.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>341</x>
+      <y>107</y>
+      <w>36</w>
+      <h>106</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;1040.0;340.0;10.0</additional_attributes>
+  </element>
+</diagram>
